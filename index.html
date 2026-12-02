@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Olymp Prep — Подготовка к ВсОШ по ИИ</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("ai-olymp-theme");
+          var root = document.documentElement;
+          if (saved === "light") {
+            root.classList.remove("dark");
+          } else {
+            root.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-zinc-50 text-zinc-900 dark:bg-[#0d0e12] dark:text-zinc-100 antialiased selection:bg-indigo-500/30">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,636 @@
+{
+  "version": "1.0",
+  "target_profile": {
+    "grade": 11,
+    "math_background": "Олимпиадная математика (призёр Физтеха), уверенный Python/Pandas",
+    "goal": "Региональный этап ВсОШ по ИИ (23–25 января) и подготовка к заключительному этапу"
+  },
+  "total_modules": 8,
+  "total_lessons": 25,
+  "total_tasks": 284,
+  "modules": [
+    {
+      "id": "m1-tabular-validation",
+      "order": 1,
+      "title": "Модуль 1. Табличный анализ, очистка данных, лики и валидация",
+      "goal": "Быстро освежить приёмы Pandas для олимпиадного EDA, научиться видеть утечки данных (target/temporal/group leak) и строить валидацию, которой можно доверять на закрытом тесте.",
+      "lessons": [
+        {
+          "id": "m1-l1-pandas-eda",
+          "order": 1,
+          "title": "Pandas EDA, очистка и генерация табличных, гео- и временных признаков",
+          "summary": "Агрегации, чистка шумных полей, гео-расстояния/H3 и даты в задачах ВсОИИ, СПбГУ и контестах Т-Поколения.",
+          "theory_path": "src/data/theory/m1-l1-pandas-eda.md",
+          "estimated_minutes": 735,
+          "spoiler_warning": null,
+          "task_ids": [
+            "vsoii-2023-qual-e-flatography",
+            "vsoii-2023-qual-f-animals-db",
+            "tbank-contest-03-chaevye-masteru",
+            "tbank-contest-04-kuplennye-priznaki",
+            "vsoii-2024-qual-e-support-tickets",
+            "spbgu-2025-final-t4-sales-eda",
+            "tbank-contest-07-khachapuri",
+            "tbank-contest-12-couriers",
+            "vsoii-2025-main-c-georating"
+          ]
+        },
+        {
+          "id": "m1-l2-cv-and-leaks",
+          "order": 2,
+          "title": "Кросс-валидация, утечки данных и сдвиг распределения",
+          "summary": "Почему один random split обманывает на малых выборках, как работает KFold и как распознавать утечки по спектрам и графам.",
+          "theory_path": "src/data/theory/m1-l2-cv-and-leaks.md",
+          "estimated_minutes": 470,
+          "spoiler_warning": null,
+          "task_ids": [
+            "spbgu-2024-qual-t1-van-der-waals",
+            "nto-2026-bdmo-s2-eng5-meta-validation",
+            "tbank-ml-w09-hw-catboost-kfold",
+            "tbank-contest-08-shifts-marketplace",
+            "vsoii-2024-main-e-valuable-communication",
+            "nto-2026-bdmo-s2-eng4-graph-matching-leak"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2-losses-metrics-opt",
+      "order": 2,
+      "title": "Модуль 2. Функции потерь, оптимизация и метрики качества",
+      "goal": "Связать классический матанализ (пределы, Тейлор, выпуклость, градиенты) с численными методами, бэкпропом и выбором метрик/лоссов (L1, L2, LogLoss, F1).",
+      "lessons": [
+        {
+          "id": "m2-l1-limits-asymptotics",
+          "order": 1,
+          "title": "Пределы, асимптотика, формула Тейлора и ошибки дискретизации",
+          "summary": "Разложения $o(h^k)$, экстраполяция Ричардсона, баланс погрешности шума и шага $h$, оценка остатков рядов.",
+          "theory_path": "src/data/theory/m2-l1-limits-asymptotics.md",
+          "estimated_minutes": 355,
+          "spoiler_warning": null,
+          "task_ids": [
+            "tbank-math-w08-pro-t1",
+            "tbank-math-w03-base-s1",
+            "tbank-math-w03-base-s2",
+            "tbank-math-w03-base-s4",
+            "tbank-math-w03-base-s6",
+            "tbank-math-w03-pro-s1",
+            "tbank-math-w03-pro-s2",
+            "tbank-math-w08-base-t1",
+            "tbank-math-w08-pro-t3",
+            "vsoii-2024-qual-1-buratino-bitcoins",
+            "tbank-math-w03-base-s3",
+            "tbank-math-w03-base-w1",
+            "tbank-math-w03-base-w2",
+            "tbank-math-w03-pro-s4",
+            "tbank-math-w03-pro-s5",
+            "tbank-math-w03-pro-w1",
+            "tbank-math-w08-base-t2",
+            "tbank-math-w08-base-t3",
+            "tbank-math-w08-base-t4",
+            "tbank-math-w08-pro-t2",
+            "tbank-math-w08-pro-t4",
+            "tbank-math-w08-pro-t5",
+            "nto-2025-bdmo-final-1011-m5-nested-series"
+          ]
+        },
+        {
+          "id": "m2-l2-convexity-inequalities",
+          "order": 2,
+          "title": "Выпуклость, экстремумы и оптимизационные неравенства",
+          "summary": "Неравенство Йенсена, альтернанс Чебышёва, L1-медианы, квадратичная и дискретно-непрерывная оптимизация.",
+          "theory_path": "src/data/theory/m2-l2-convexity-inequalities.md",
+          "estimated_minutes": 385,
+          "spoiler_warning": null,
+          "task_ids": [
+            "tbank-math-w03-base-s5",
+            "tbank-math-w03-pro-s3",
+            "tbank-math-w08-base-t5",
+            "nto-2026-bdmo-s1w1-1011-m3-power-triples",
+            "tbank-math-w03-pro-s7",
+            "nto-2024-ai-s1w1-89-m5-quadratic-ineq",
+            "nto-2024-ai-s1w2-89-m5-min-ratio",
+            "nto-2025-bdmo-s1w4-89-m5-max-sum-squares",
+            "nto-2025-bdmo-s1w4-1011-m3-poly-coefficients-opt",
+            "nto-2025-bdmo-final-89-m5-abs-sum-ineq",
+            "nto-2026-bdmo-s1w3-89-m4-max-l2-simplex",
+            "tbank-math-w03-pro-s6",
+            "tbank-math-w03-pro-w2",
+            "tbank-math-w03-pro-w3",
+            "tbank-math-w08-base-t6",
+            "nto-2024-ai-s1w2-1011-m5-log-ellipse-opt",
+            "nto-2024-ai-final-1011-m5-pedestrians-opt",
+            "nto-2026-ai-final-89-m4-boosters-opt",
+            "spbgu-2024-final-t3-optimization"
+          ]
+        },
+        {
+          "id": "m2-l3-gradients-backprop-gd",
+          "order": 3,
+          "title": "Дифференциал, матрица Якоби, градиенты и сходимость спуска",
+          "summary": "Матричный градиент $\\nabla_W L$, точный line search, многозадачный спуск MGDA, седловые точки и радиальная инвариантность норм.",
+          "theory_path": "src/data/theory/m2-l3-gradients-backprop-gd.md",
+          "estimated_minutes": 265,
+          "spoiler_warning": null,
+          "task_ids": [
+            "tbank-math-w11-base-t1",
+            "tbank-math-w11-base-t2",
+            "tbank-math-w11-pro-t1",
+            "tbank-math-w11-base-c1",
+            "tbank-math-w11-pro-c1",
+            "tbank-math-w11-base-t3",
+            "tbank-math-w11-pro-t2",
+            "tbank-math-w11-pro-t3",
+            "tbank-math-w08-pro-t6",
+            "tbank-math-w11-base-c2",
+            "tbank-math-w11-base-c3",
+            "tbank-math-w11-pro-c2",
+            "tbank-math-w11-pro-c3"
+          ]
+        },
+        {
+          "id": "m2-l4-losses-metrics",
+          "order": 4,
+          "title": "Функции потерь (L1/L2/LogLoss) и метрики классификации (Macro-F1, пороги)",
+          "summary": "Почему оптимизация MAE отличается от RMSE, числовой расчёт LogLoss через log-sigmoid и подбор порогов под Macro-F1 при дисбалансе.",
+          "theory_path": "src/data/theory/m2-l4-losses-metrics.md",
+          "estimated_minutes": 570,
+          "spoiler_warning": null,
+          "task_ids": [
+            "tbank-math-w09-base-t3",
+            "tbank-math-w09-base-c3",
+            "nto-2025-bdmo-s1-eng-binary-clf",
+            "nto-2026-ai-s1-eng-astro-classification",
+            "vsoii-2024-qual-f-entrepreneurial-instinct",
+            "tbank-ml-w09-hw-catboost-importance-loss",
+            "tbank-contest-05-rusy-protiv-yashcherov",
+            "vsoii-2024-main-f-eyes-on-screen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-linalg-linear-models",
+      "order": 3,
+      "title": "Модуль 3. Линейная алгебра и линейные модели",
+      "goal": "Освоить геометрический взгляд на матрицы как на линейные операторы, проекции, QR/спектральные разложения и аналитические трюки для линейной регрессии и SVD.",
+      "lessons": [
+        {
+          "id": "m3-l1-operators-rank-basis",
+          "order": 1,
+          "title": "Матрицы как операторы, ранг, базис, проекторы и тождество Вудбери",
+          "summary": "Замена базиса, разложение на образ и ядро проектора ($P^2=P$), матрица ранга 2 и $I_m - AB$ vs $I_n - BA$.",
+          "theory_path": "src/data/theory/m3-l1-operators-rank-basis.md",
+          "estimated_minutes": 305,
+          "spoiler_warning": null,
+          "task_ids": [
+            "tbank-math-w06-base-t1",
+            "tbank-math-w06-base-t2",
+            "tbank-math-w06-base-t5",
+            "tbank-math-w06-pro-t1",
+            "tbank-math-w10-base-t1",
+            "tbank-math-w10-base-t3",
+            "tbank-math-w10-pro-t1",
+            "nto-2024-ai-final-1011-m1-even-vector",
+            "tbank-math-w06-base-t3",
+            "tbank-math-w06-base-t4",
+            "tbank-math-w06-base-t6",
+            "tbank-math-w06-pro-t2",
+            "tbank-math-w06-pro-t5",
+            "tbank-math-w10-base-t2",
+            "tbank-math-w10-pro-t3",
+            "tbank-math-w06-pro-t3",
+            "tbank-math-w06-pro-t4",
+            "tbank-math-w06-pro-t6"
+          ]
+        },
+        {
+          "id": "m3-l2-projections-qr-svd",
+          "order": 2,
+          "title": "Ортогональные проекции, QR-разложение, спектр и SVD/МНК на NumPy",
+          "summary": "Решение МНК и задач со связями через $QR$, жадный выбор признака, отношение Рэлея и денормализация линейной регрессии.",
+          "theory_path": "src/data/theory/m3-l2-projections-qr-svd.md",
+          "estimated_minutes": 240,
+          "spoiler_warning": null,
+          "task_ids": [
+            "tbank-math-w10-base-c1",
+            "tbank-math-w10-pro-t2",
+            "tbank-math-w10-base-c2",
+            "tbank-math-w10-base-c3",
+            "vsoii-2025-qual-1-flying-trams",
+            "spbgu-2024-final-t1-ellipse-orbit",
+            "spbgu-2025-final-t1-sales-forecast",
+            "tbank-math-w10-pro-c1",
+            "tbank-math-w10-pro-c2",
+            "tbank-math-w10-pro-c3",
+            "nto-2025-bdmo-s2-eng-norm-regression"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m4-prob-info-graphs",
+      "order": 4,
+      "title": "Модуль 4. Вероятности, статистика, информация и графы",
+      "goal": "Навести резкость на теорему Байеса, условное матожидание как оптимальный прогноз по MSE, MLE, энтропию Шеннона и графовые/комбинаторные задачи НТО и ВсОИИ.",
+      "lessons": [
+        {
+          "id": "m4-l1-bayes-mmse",
+          "order": 1,
+          "title": "Байес, условное ожидание (MMSE) и геометрическая вероятность",
+          "summary": "Формула полной дисперсии, условное ожидание $\\mathbb{E}[Y\\mid X]$ как лучший $L_2$-прогноз (по материалам лекции 7), цепи Маркова и олимпиадные вероятности.",
+          "theory_path": "src/data/theory/m4-l1-bayes-mmse.md",
+          "estimated_minutes": 485,
+          "spoiler_warning": null,
+          "task_ids": [
+            "tbank-math-w07-pro-t1",
+            "tbank-math-w07-pro-t2",
+            "tbank-math-w07-pro-t3",
+            "tbank-math-w07-pro-t4",
+            "vsoii-2023-qual-a-asymmetric-embankment",
+            "vsoii-2024-qual-2-tasmanian-devil",
+            "vsoii-2024-main-2-harry-and-ron",
+            "nto-2024-ai-s1w1-89-m4-polygon-rect",
+            "nto-2024-ai-s1w3-89-m3-bernoulli-olympiad",
+            "nto-2024-ai-final-89-m3-team-probability",
+            "nto-2025-bdmo-s1w1-89-m5-prob-div12",
+            "nto-2025-bdmo-s1w4-89-m4-bisector-prob",
+            "nto-2026-bdmo-s1w1-1011-m4-round-table-prob",
+            "tbank-math-w07-pro-t5",
+            "vsoii-2024-qual-d-chi-chi-chi",
+            "spbgu-2025-final-t3-monte-carlo-coin",
+            "nto-2024-ai-s1w1-1011-m4-convex-quad",
+            "nto-2024-ai-s1w2-89-m4-grid-cells",
+            "nto-2024-ai-final-1011-m2-conditional-prob",
+            "nto-2024-ai-final-1011-m4-triangle-geom-prob",
+            "nto-2024-bdmo-final-89-m4-circle-prob",
+            "nto-2024-bdmo-final-1011-m4-github-bayes",
+            "tbank-math-w07-pro-t6",
+            "vsoii-2023-main-d-catherine",
+            "nto-2024-ai-s1w2-1011-m4-order-statistics",
+            "nto-2024-ai-s1w3-1011-m3-sphere-acute"
+          ]
+        },
+        {
+          "id": "m4-l2-mle-estimation",
+          "order": 2,
+          "title": "Метод максимального правдоподобия (MLE) и оценивание",
+          "summary": "ММП для схем Бернулли, геометрии, сдвига Лапласа (медиана), изотонический ММП ($p\\le q$) и детекция разладки.",
+          "theory_path": "src/data/theory/m4-l2-mle-estimation.md",
+          "estimated_minutes": 180,
+          "spoiler_warning": null,
+          "task_ids": [
+            "tbank-math-w09-base-t2",
+            "tbank-math-w09-pro-t1",
+            "tbank-math-w09-base-t1",
+            "tbank-math-w09-base-c1",
+            "tbank-math-w09-base-c2",
+            "tbank-math-w09-pro-t2",
+            "tbank-math-w09-pro-t3",
+            "tbank-math-w09-pro-c4",
+            "tbank-math-w09-pro-c5",
+            "tbank-math-w09-pro-c6"
+          ]
+        },
+        {
+          "id": "m4-l3-entropy-codes",
+          "order": 3,
+          "title": "Энтропия, коды Хаффмана/Крафта, KL-дивергенция и агрегация экспертов",
+          "summary": "Нижняя оценка Шеннона $L \\ge H(X)$, неравенство Гиббса, экстрактор фон Неймана, неравенство Ширера/Люмиса–Уитни и байесовская смесь лог-потерь.",
+          "theory_path": "src/data/theory/m4-l3-entropy-codes.md",
+          "estimated_minutes": 250,
+          "spoiler_warning": null,
+          "task_ids": [
+            "tbank-math-w05-base-t1",
+            "tbank-math-w05-base-t2",
+            "tbank-math-w05-base-t4",
+            "tbank-math-w05-base-t6",
+            "tbank-math-w05-pro-t2",
+            "tbank-math-w05-base-t3",
+            "tbank-math-w05-base-t5",
+            "tbank-math-w05-pro-t1",
+            "tbank-math-w05-pro-t3",
+            "tbank-math-w05-pro-t4",
+            "tbank-math-w05-pro-t5",
+            "tbank-math-w05-pro-t6"
+          ]
+        },
+        {
+          "id": "m4-l4-combinatorics-graphs",
+          "order": 4,
+          "title": "Комбинаторика и графы в задачах по ИИ (НТО и ВсОИИ)",
+          "summary": "Остовные деревья, формула Эйлера, матрицы смежности ($A^k$ и эйлеровы пути), биекции, инварианты на сетках и оценка надёжности сетей.",
+          "theory_path": "src/data/theory/m4-l4-combinatorics-graphs.md",
+          "estimated_minutes": 655,
+          "spoiler_warning": null,
+          "task_ids": [
+            "nto-2025-bdmo-s1w1-1011-m1-even-ascending",
+            "nto-2025-bdmo-s1w2-89-m2-words-alphabet",
+            "nto-2025-bdmo-final-1011-m2-stars-bars",
+            "vsoii-2023-qual-d-shuffled-questions",
+            "nto-2024-ai-s1w2-89-m3-inclusion-exclusion",
+            "nto-2024-ai-s1w3-1011-m1-base-b-two-digits",
+            "nto-2024-bdmo-final-89-m2-euler-graph",
+            "nto-2024-bdmo-final-1011-m1-friends-graph",
+            "nto-2025-bdmo-s1w1-89-m2-interesting-nums",
+            "nto-2025-bdmo-s1w3-89-m2-odd-five-digit",
+            "nto-2025-bdmo-final-89-m3-five-digit-div4",
+            "vsoii-2023-main-c-arrangements",
+            "vsoii-2024-main-1-cupcakes",
+            "vsoii-2025-qual-2-factorel-treasury",
+            "nto-2024-ai-s1w1-89-m3-lemonades",
+            "nto-2024-ai-s1w1-1011-m3-net-spanning-tree",
+            "nto-2024-ai-s1w2-1011-m2-pentagon-euler",
+            "nto-2024-ai-s1w2-1011-m3-tourist-programs",
+            "nto-2024-ai-s1w3-89-m2-fruit-skewers",
+            "nto-2024-ai-s1w3-1011-m5-perfume-triangles",
+            "nto-2024-bdmo-final-89-m3-checkers-combo",
+            "nto-2025-bdmo-final-89-m1-grid-path",
+            "nto-2026-bdmo-s1w1-89-m4-matrix-zeroing",
+            "nto-2026-bdmo-s1w2-89-m4-flying-king",
+            "nto-2026-bdmo-s1w2-89-m5-board5x5-inv",
+            "nto-2026-bdmo-s1w3-89-m3-circle-chips",
+            "nto-2026-bdmo-s1w1-1011-m5-board40x3",
+            "nto-2026-bdmo-final-1011-m2-rooks-homogeneous",
+            "nto-2026-ai-final-89-m1-robots-virus",
+            "nto-2024-ai-s1w1-1011-m5-pioneerball-bijection",
+            "nto-2026-bdmo-s1w2-1011-m5-board7x7-flip",
+            "nto-2026-bdmo-s1w3-1011-m5-bus-routes",
+            "nto-2026-bdmo-final-89-m4-football-draws",
+            "nto-2026-ai-final-1011-m3-cylinder-spread",
+            "nto-2026-ai-final-1011-m5-subset-masterpiece",
+            "nto-2026-bdmo-final-1011-m4-fault-tolerant-net"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m5-trees-gbdt-clustering",
+      "order": 5,
+      "title": "Модуль 5. Деревья, градиентный бустинг (CatBoost) и кластеризация",
+      "goal": "Научиться писать быстрые $O(n)$ алгоритмы разбиения деревьев по Джини/дисперсии, уверенно настраивать CatBoost и реализовывать K-Means/DBSCAN с нуля.",
+      "lessons": [
+        {
+          "id": "m5-l1-trees-and-gbdt",
+          "order": 1,
+          "title": "Решающие деревья, критерий Джини/дисперсии и градиентный бустинг CatBoost",
+          "summary": "Скользящий пересчёт Джини и межгрупповой дисперсии, обработка `cat_features` в CatBoost и ансамблирование с Ridge.",
+          "theory_path": "src/data/theory/m5-l1-trees-and-gbdt.md",
+          "estimated_minutes": 255,
+          "spoiler_warning": null,
+          "task_ids": [
+            "vsoii-2023-main-a-zhenya-entropy",
+            "nto-2026-bdmo-s2-eng3-categorical-clf",
+            "tbank-ml-w09-hw-catboost-delivery",
+            "tbank-ml-w09-hw-catboost-ensemble",
+            "tbank-contest-02-dostavka-za-chas",
+            "nto-2025-bdmo-s2-eng-wild-forest"
+          ]
+        },
+        {
+          "id": "m5-l2-kmeans-dbscan",
+          "order": 2,
+          "title": "Кластеризация с нуля: K-Means, k-means++, DBSCAN, HDBSCAN и метрики ARI/силуэт",
+          "summary": "Пошаговая реализация `MyKMeans`, `MyKMeansImproved` и `MyDBSCAN`, масштаб признаков, локоть, силуэт, ARI и кейс `tgen-clubs`.",
+          "theory_path": "src/data/theory/m5-l2-kmeans-dbscan.md",
+          "estimated_minutes": 295,
+          "spoiler_warning": null,
+          "task_ids": [
+            "tbank-ml-w08-sem-kmeans",
+            "tbank-ml-w08-sem-select-k",
+            "tbank-ml-w08-sem-kmeans-pp",
+            "tbank-ml-w08-sem-dbscan",
+            "tbank-ml-w08-hw-hotdogs",
+            "tbank-ml-w08-hw-tea",
+            "tbank-ml-w08-hw-festival",
+            "tbank-ml-w08-hw-cheese",
+            "tbank-ml-w08-hw-cake",
+            "tbank-contest-01-tgen-clubs"
+          ]
+        },
+        {
+          "id": "m5-l3-olympiad-clustering",
+          "order": 3,
+          "title": "Олимпиадная кластеризация и восстановление структуры по схожести",
+          "summary": "Попарная согласованность кластеризаций, детекция аномальных кластеров и спектрально-графовое восстановление классов.",
+          "theory_path": "src/data/theory/m5-l3-olympiad-clustering.md",
+          "estimated_minutes": 225,
+          "spoiler_warning": null,
+          "task_ids": [
+            "vsoii-2023-main-b-lineyka",
+            "vsoii-2025-qual-d-keyboard",
+            "spbgu-2024-qual-t2-clustering",
+            "spbgu-2024-final-t2-signal-classification",
+            "nto-2025-bdmo-s2-eng-elections-sim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m6-nlp-cv",
+      "order": 6,
+      "title": "Модуль 6. Обработка текстов (NLP) и изображений (CV) «по верхам»",
+      "goal": "Собрать готовый олимпиадный инструментарий по текстам (TF-IDF, char-ngrams, эмбеддинги, классификаторы) и базовому CV (свёртки, детекция, сегментация).",
+      "lessons": [
+        {
+          "id": "m6-l1-nlp-tfidf",
+          "order": 1,
+          "title": "Токенизация, Bag-of-Words, TF-IDF, символьные n-граммы и биграммный Байес",
+          "summary": "Сборка разреженных TF-IDF пайплайнов, борьба с опечатками через `char_wb`, нечёткий поиск и классификация текстов.",
+          "theory_path": "src/data/theory/m6-l1-nlp-tfidf.md",
+          "estimated_minutes": 530,
+          "spoiler_warning": null,
+          "task_ids": [
+            "tbank-ml-w11-sem-char-ngrams",
+            "tbank-ml-w11-sem-tfidf",
+            "tbank-ml-w11-hw-radio",
+            "nto-2024-bdmo-s1-eng-martian-bigram",
+            "nto-2026-bdmo-s1-eng-naive-bayes-logs",
+            "vsoii-2023-main-f-vacancies",
+            "vsoii-2025-qual-e-thinking-in-categories",
+            "tbank-ml-w11-sem-bow",
+            "tbank-ml-w11-hw-requests",
+            "tbank-ml-w11-hw-tweets",
+            "tbank-ml-w11-hw-search",
+            "spbgu-2024-qual-t3-text-clustering",
+            "tbank-contest-17-lapki"
+          ]
+        },
+        {
+          "id": "m6-l2-embeddings-llm",
+          "order": 2,
+          "title": "Эмбеддинги слов и предложений (Word2Vec, GloVe, MiniLM) и семантический матчинг",
+          "summary": "Дистрибутивные окна контекста, обучение Skip-gram с negative sampling, сравнение sparse TF-IDF и dense MiniLM, анализ матрицы ошибок.",
+          "theory_path": "src/data/theory/m6-l2-embeddings-llm.md",
+          "estimated_minutes": 170,
+          "spoiler_warning": null,
+          "task_ids": [
+            "tbank-ml-w11-hw-context",
+            "tbank-ml-w11-sem-word2vec-glove",
+            "tbank-ml-w11-sem-encoder-errors",
+            "tbank-contest-20-neoai-nlp-match"
+          ]
+        },
+        {
+          "id": "m6-l3-cv-basics",
+          "order": 3,
+          "title": "Компьютерное зрение: симметрии, ResNet-18 FPN, Focal/GIoU Loss и сдвиг домена",
+          "summary": "Практикум детекции товаров на плотных полках (якоря, Focal/GIoU loss, аугментации, Soft-NMS), классификация по фото и сегментация.",
+          "theory_path": "src/data/theory/m6-l3-cv-basics.md",
+          "estimated_minutes": 585,
+          "spoiler_warning": null,
+          "task_ids": [
+            "nto-2026-bdmo-s2-eng1-snowflake-cv",
+            "tbank-ml-cv-shelf-losses",
+            "tbank-ml-cv-shelf-eda-anchors",
+            "tbank-contest-06-restavraciya-snimkov",
+            "tbank-contest-21-segmapa",
+            "tbank-ml-cv-shelf-pipeline",
+            "tbank-ml-cv-shelf-infer-shift",
+            "vsoii-2025-qual-f-autoprice",
+            "tbank-contest-22-clip-dino-animal-seg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m7-hard-finals-contests",
+      "order": 7,
+      "title": "Модуль 7. Сложные комбинированные задачи уровня топа региона и закла",
+      "goal": "Прорешать многосоставные задачи заключительных этапов ВсОИИ и НТО (RecSys, аудио/DTMF, мультимодальность, QSAR, selective prediction) и серию практических контестов.",
+      "lessons": [
+        {
+          "id": "m7-l1-recsys-audio-multimodal",
+          "order": 1,
+          "title": "Рекомендательные системы (MAP@k / NDCG@20), аудио (FFT / DTMF) и мультимодальность",
+          "summary": "Генерация кандидатов и ранжирование взаимодействий, спектральный анализ сигналов DTMF и объединение разнородных модальностей.",
+          "theory_path": "src/data/theory/m7-l1-recsys-audio-multimodal.md",
+          "estimated_minutes": 1935,
+          "spoiler_warning": null,
+          "task_ids": [
+            "vsoii-2023-main-e-ok-groups-recsys",
+            "vsoii-2025-main-a-cant-hear-you",
+            "vsoii-2025-main-b-t-shopping",
+            "spbgu-2025-final-t2-dtmf-audio",
+            "nto-2026-ai-s2-ind-book-rating",
+            "nto-2024-bdmo-final-eng-ok-recsys",
+            "nto-2025-bdmo-final-eng-social-popularity",
+            "nto-2026-ai-s2-team-book-ranking",
+            "nto-2026-ai-final-eng-lost-interactions"
+          ]
+        },
+        {
+          "id": "m7-l2-hard-finals-aicc",
+          "order": 2,
+          "title": "Финалы ВсОИИ и НТО, научный ИИ (QSAR / молекулы) и раунды AICC",
+          "summary": "Продвинутые пайплайны финалов: selective prediction, semi-supervised обучение, VLM-матчинг, 1D-эмбеддинги категорий и дизайн молекул.",
+          "theory_path": "src/data/theory/m7-l2-hard-finals-aicc.md",
+          "estimated_minutes": 2310,
+          "spoiler_warning": null,
+          "task_ids": [
+            "nto-2024-ai-s1-eng-pn-expert",
+            "nto-2024-ai-s2-ind-smiles-logp",
+            "nto-2024-bdmo-s2-ml1-selective-prices",
+            "nto-2024-bdmo-s2-ml2-semi-supervised-toys",
+            "tbank-contest-27-aicc-r11-cosmos",
+            "tbank-contest-28-aicc-r6-massive",
+            "vsoii-2023-final-a-image-text-matching",
+            "vsoii-2023-final-b-ad-break",
+            "vsoii-2024-final-a-business-compass",
+            "vsoii-2024-final-b-dzen-path",
+            "nto-2024-ai-s2-team-smiles-gen",
+            "nto-2024-ai-final-eng-radiopharm",
+            "nto-2025-bdmo-s2-eng-card-ordering",
+            "nto-2026-bdmo-final-eng-marketplace-cat"
+          ]
+        },
+        {
+          "id": "m7-l3-kaggle-sml-practice",
+          "order": 3,
+          "title": "Практикум открытых контестов Kaggle и StackMoreLayers",
+          "summary": "Самостоятельные табличные и обще-ML соревнования из подборки Т-Поколения для отработки бейзлайнов и генерации гипотез.",
+          "theory_path": "src/data/theory/m7-l3-kaggle-sml-practice.md",
+          "estimated_minutes": 900,
+          "spoiler_warning": null,
+          "task_ids": [
+            "tbank-contest-09-reactor",
+            "tbank-contest-10-atlass",
+            "tbank-contest-11-gooolf",
+            "tbank-contest-13-kaskad",
+            "tbank-contest-14-laborants",
+            "tbank-contest-15-pochta",
+            "tbank-contest-16-meatballs",
+            "tbank-contest-18-bureau-voobsche-to-net",
+            "tbank-contest-23-minions",
+            "tbank-contest-29-calculator-memory",
+            "tbank-contest-19-stackmorelayers-74"
+          ]
+        },
+        {
+          "id": "m7-l4-manual-contests",
+          "order": 4,
+          "title": "Дополнительные тренировочные контесты (Kaggle и StackMoreLayers)",
+          "summary": "Закрытые инвайты Kaggle и служебный контест StackMoreLayers с пометкой `needs_manual_title: true` — требуют ручного просмотра перед постановкой в план.",
+          "theory_path": "src/data/theory/m7-l4-manual-contests.md",
+          "estimated_minutes": 360,
+          "spoiler_warning": null,
+          "task_ids": [
+            "tbank-contest-24-kaggle-ee7758ae",
+            "tbank-contest-25-kaggle-431897a7",
+            "tbank-contest-26-kaggle-ee0344c0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m8-mock-exams",
+      "order": 8,
+      "title": "Модуль 8. Боевые пробники",
+      "goal": "Отработка полной олимпиадной выносливости в формате реального 4–5-часового тура без подсказок.",
+      "lessons": [
+        {
+          "id": "m8-l1-vsoii-2025-final",
+          "order": 1,
+          "title": "Боевой пробник 1: Заключительный этап ВсОИИ 2025 (задачи A–D)",
+          "summary": "⚠️ ОСТОРОЖНО, СПОЙЛЕРЫ: не открывайте разборы и не решайте эти 4 задачи заранее, пока не готовы провести полноценный тренировочный тур с таймером.",
+          "theory_path": "src/data/theory/m8-l1-vsoii-2025-final.md",
+          "estimated_minutes": 510,
+          "spoiler_warning": "Боевой вариант заключительного этапа ВсОИИ 2025 (`is_mock_exam: true`). Решайте полным туром на время до просмотра подсказок и решений!",
+          "task_ids": [
+            "vsoii-2025-final-c-test-validation",
+            "vsoii-2025-final-d-train-validation",
+            "vsoii-2025-final-a-exact-dimensions",
+            "vsoii-2025-final-b-construct"
+          ]
+        },
+        {
+          "id": "m8-l2-spbgu-2026-final",
+          "order": 2,
+          "title": "Боевой пробник 2: Заключительный этап СПбГУ ММиИИ 2026 (задачи 1–4)",
+          "summary": "⚠️ ОСТОРОЖНО, СПОЙЛЕРЫ: свежий вариант финала СПбГУ по матанализу, физическому моделированию, классификации сигналов, NLP-отзывам и EDA.",
+          "theory_path": "src/data/theory/m8-l2-spbgu-2026-final.md",
+          "estimated_minutes": 185,
+          "spoiler_warning": "Боевой вариант заключительного этапа СПбГУ 2026 (`is_mock_exam: true`). Рекомендуется проходить блоком с ограничением времени!",
+          "task_ids": [
+            "spbgu-2026-final-t2-space-signals",
+            "spbgu-2026-final-t4-vibizon-eda",
+            "spbgu-2026-final-t1-spring-constant",
+            "spbgu-2026-final-t3-reviews-sentiment"
+          ]
+        },
+        {
+          "id": "m8-l3-vsoii-2026",
+          "order": 3,
+          "title": "Боевой пробник 3: Актуальный сезон ВсОИИ 2026 (AllCups)",
+          "summary": "Выход на платформу AllCups (`vserosii_2026`) для дорешивания туров актуального сезона 2026 года.",
+          "theory_path": "src/data/theory/m8-l3-vsoii-2026.md",
+          "estimated_minutes": 300,
+          "spoiler_warning": "Проходите этапы ВсОИИ 2026 целиком в режиме олимпиадного тайм-бокса.",
+          "task_ids": [
+            "vsoii-2026-contest"
+          ]
+        }
+      ]
+    }
+  ]
+}

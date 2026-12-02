@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  :root {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+}
+
+/* Предотвращение горизонтального скролла формул, таблиц и кода на 375px */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.45rem 0.25rem;
+  margin: 0.75rem 0;
+}
+
+.katex {
+  font-size: 1.02em;
+}
+
+.prose-ai {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.prose-ai p {
+  margin: 0.65rem 0;
+}
+
+.prose-ai ul,
+.prose-ai ol {
+  margin: 0.6rem 0;
+  padding-left: 1.35rem;
+}
+
+.prose-ai ul {
+  list-style-type: disc;
+}
+
+.prose-ai ol {
+  list-style-type: decimal;
+}
+
+.prose-ai li {
+  margin: 0.25rem 0;
+}
+
+.prose-ai h1,
+.prose-ai h2,
+.prose-ai h3,
+.prose-ai h4 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 1.15rem;
+  margin-bottom: 0.45rem;
+}
+
+.prose-ai h1 {
+  font-size: 1.25rem;
+}
+
+.prose-ai h2 {
+  font-size: 1.12rem;
+}
+
+.prose-ai h3 {
+  font-size: 1rem;
+}
+
+.prose-ai blockquote {
+  border-left: 3px solid rgb(99 102 241 / 0.6);
+  padding: 0.35rem 0.85rem;
+  margin: 0.75rem 0;
+  background: rgb(99 102 241 / 0.06);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.prose-ai table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 0.85rem 0;
+  font-size: 0.875rem;
+}
+
+.prose-ai th,
+.prose-ai td {
+  border: 1px solid rgb(161 161 170 / 0.25);
+  padding: 0.42rem 0.65rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.prose-ai th {
+  background: rgb(161 161 170 / 0.1);
+  font-weight: 600;
+}
+
+.prose-ai code:not(pre code) {
+  font-family: theme("fontFamily.mono");
+  font-size: 0.85em;
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.35rem;
+  background: rgb(161 161 170 / 0.16);
+}
+
+.prose-ai pre {
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 0.65rem;
+}
+
+.prose-ai a {
+  color: rgb(129 140 248);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Тонкие скроллбары в духе Linear/Obsidian */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(161 161 170 / 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(161 161 170 / 0.5);
+}

@@ -27,6 +27,8 @@ interface AppContextValue {
     taskId: string,
     patch: Partial<Pick<TaskProgressRecord, "status" | "note" | "customTitle">>
   ) => void;
+  getChecklistChecked: (itemId: string) => boolean;
+  toggleChecklistItem: (itemId: string) => void;
   token: string;
   gistId: string;
   syncStatus: SyncStatus;
@@ -251,6 +253,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [schedulePatch]
   );
 
+  const getChecklistChecked = useCallback(
+    (itemId: string): boolean => Boolean(progress.textbookChecklist?.[itemId]?.checked),
+    [progress.textbookChecklist]
+  );
+
+  const toggleChecklistItem = useCallback(
+    (itemId: string) => {
+      const cur = progressRef.current;
+      const prevMap = cur.textbookChecklist ?? {};
+      const prevChecked = Boolean(prevMap[itemId]?.checked);
+      const next: ProgressData = {
+        ...cur,
+        textbookChecklist: {
+          ...prevMap,
+          [itemId]: {
+            checked: !prevChecked,
+            updatedAt: new Date().toISOString(),
+          },
+        },
+      };
+      setProgress(next);
+      saveLocalProgress(next);
+      schedulePatch(next);
+    },
+    [schedulePatch]
+  );
+
   const disconnectGist = useCallback(() => {
     if (debounceTimerRef.current !== null) {
       window.clearTimeout(debounceTimerRef.current);
@@ -269,6 +298,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         ...createEmptyProgress(),
         lastSyncedAt: parsed.lastSyncedAt ?? null,
         tasks: parsed.tasks && typeof parsed.tasks === "object" ? parsed.tasks : {},
+        textbookChecklist:
+          parsed.textbookChecklist && typeof parsed.textbookChecklist === "object"
+            ? parsed.textbookChecklist
+            : {},
       };
       const merged = mergeProgress(progressRef.current, incoming);
       setProgress(merged);
@@ -291,6 +324,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         getTaskProgress,
         getEffectiveTitle,
         updateTaskProgress,
+        getChecklistChecked,
+        toggleChecklistItem,
         token,
         gistId,
         syncStatus,

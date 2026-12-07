@@ -1,10 +1,11 @@
 import React, { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, CheckCircle2, Flame, RotateCcw, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, Flame, GraduationCap, RotateCcw, Sparkles } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { LEARNING_TRACK_LABELS, getLearningTrack, type LearningTrackKey } from "../types";
 import { DifficultyBadge, StatusBadge, TrackBadge } from "../components/Badges";
 import { InlineMathText } from "../components/InlineMathText";
+import { computeWeekStats, formatMinutesAsHours, getRecommendedWeekNumber } from "../utils/textbookUtils";
 
 export const DashboardPage: React.FC = () => {
   const { dataset, progress, getTaskProgress, getEffectiveTitle } = useApp();
@@ -114,6 +115,23 @@ export const DashboardPage: React.FC = () => {
   const nextLesson = stats.nextTask ? dataset.lessonByTaskId[stats.nextTask.id] : null;
   const nextModule = stats.nextTask ? dataset.moduleByTaskId[stats.nextTask.id] : null;
 
+  const recWeekNum = getRecommendedWeekNumber();
+  const currentTextbookWeek =
+    dataset.textbook.weeks.find((w) => w.weekNumber === recWeekNum) ?? dataset.textbook.weeks[0];
+  const currentWeekStats = currentTextbookWeek
+    ? computeWeekStats(currentTextbookWeek, progress, dataset.taskById, false)
+    : null;
+  const totalTextbookCoreTasks = dataset.textbook.weeks.reduce(
+    (acc, w) => acc + w.coreTaskIds.length,
+    0
+  );
+  const solvedTextbookCoreTasks = dataset.textbook.weeks.reduce(
+    (acc, w) =>
+      acc +
+      w.coreTaskIds.filter((id) => (progress.tasks[id]?.status ?? "unsolved") === "solved").length,
+    0
+  );
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
@@ -180,6 +198,47 @@ export const DashboardPage: React.FC = () => {
           </div>
         )}
       </section>
+
+      {/* Виджет учебника к РЭ */}
+      {currentTextbookWeek && currentWeekStats && (
+        <section className="rounded-2xl border border-emerald-500/30 bg-white dark:bg-[#14161d] p-5 shadow-sm space-y-3.5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="min-w-0 space-y-1">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                  <GraduationCap className="h-4 w-4" />
+                  План учебника к РЭ (23–25 янв)
+                </span>
+                <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 font-medium text-emerald-700 dark:text-emerald-300">
+                  Неделя {currentTextbookWeek.weekNumber} · {currentTextbookWeek.dateRange}
+                </span>
+              </div>
+              <h2 className="text-base sm:text-lg font-semibold leading-snug">
+                <InlineMathText text={currentTextbookWeek.title} />
+              </h2>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                Ядро недели: {currentWeekStats.coreSolved}/{currentWeekStats.coreTotal} задач · Чеклист:{" "}
+                {currentWeekStats.checklistDone}/{currentWeekStats.checklistTotal} · Бюджет:{" "}
+                ~{formatMinutesAsHours(currentTextbookWeek.coreMinutes)} (всего по учебнику:{" "}
+                {solvedTextbookCoreTasks}/{totalTextbookCoreTasks})
+              </p>
+            </div>
+            <Link
+              to={`/textbook?week=${currentTextbookWeek.id}`}
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs sm:text-sm font-medium text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition"
+            >
+              <span>Открыть Неделю {currentTextbookWeek.weekNumber}</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="h-2 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
+            <div
+              className="h-full rounded-full bg-emerald-500 transition-all duration-300"
+              style={{ width: `${currentWeekStats.pct}%` }}
+            />
+          </div>
+        </section>
+      )}
 
       {/* Сводные метрики + Треки + Сложности */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">

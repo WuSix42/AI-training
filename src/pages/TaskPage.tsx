@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -25,6 +25,8 @@ import { MarkdownRenderer } from "../components/MarkdownRenderer";
 
 export const TaskPage: React.FC = () => {
   const { taskId = "" } = useParams<{ taskId: string }>();
+  const [searchParams] = useSearchParams();
+  const fromWeekId = searchParams.get("fromWeek");
   const { dataset, getTaskProgress, getEffectiveTitle, updateTaskProgress } = useApp();
 
   const task = dataset?.taskById[taskId];
@@ -77,6 +79,7 @@ export const TaskPage: React.FC = () => {
 
   const mod = dataset.moduleByTaskId[task.id];
   const lesson = dataset.lessonByTaskId[task.id];
+  const fromWeek = fromWeekId ? dataset.textbook.weeks.find((w) => w.id === fromWeekId) : undefined;
   const orderIdx = dataset.roadmapOrderIds.indexOf(task.id);
   const prevId = orderIdx > 0 ? dataset.roadmapOrderIds[orderIdx - 1] : null;
   const nextId =
@@ -124,6 +127,17 @@ export const TaskPage: React.FC = () => {
       {/* Навигационная цепочка */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500">
         <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+          {fromWeek && (
+            <>
+              <Link
+                to={`/textbook?week=${fromWeek.id}`}
+                className="inline-flex items-center gap-1 rounded-md bg-indigo-500/10 px-2 py-0.5 font-medium text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/20 transition"
+              >
+                <ArrowLeft className="h-3 w-3" /> Неделя {fromWeek.weekNumber} Учебника
+              </Link>
+              <span>·</span>
+            </>
+          )}
           <Link to={mod ? `/roadmap?module=${mod.id}` : "/roadmap"} className="hover:text-indigo-500 truncate">
             {mod ? `Модуль ${mod.order}` : "Роудмап"}
           </Link>

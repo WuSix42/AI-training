@@ -5,6 +5,7 @@ import {
   Cloud,
   CloudAlert,
   CloudOff,
+  GraduationCap,
   LayoutDashboard,
   Library,
   Menu,
@@ -19,6 +20,7 @@ import { SyncModal } from "./SyncModal";
 
 const NAV_ITEMS = [
   { to: "/", label: "Обзор", icon: LayoutDashboard, end: true },
+  { to: "/textbook", label: "Учебник", icon: GraduationCap, end: false },
   { to: "/roadmap", label: "Роудмап", icon: BookOpen, end: false },
   { to: "/catalog", label: "Сборник", icon: Library, end: false },
 ];
@@ -181,7 +183,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             to={to}
             end={end}
             className={({ isActive }) =>
-              `flex flex-col items-center gap-0.5 rounded-lg px-4 py-1 text-[11px] font-medium transition ${
+              `flex flex-col items-center gap-0.5 rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${
                 isActive ? "text-indigo-600 dark:text-indigo-400" : "text-zinc-500 dark:text-zinc-400"
               }`
             }

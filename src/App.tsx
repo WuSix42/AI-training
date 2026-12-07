@@ -6,6 +6,7 @@ import { DashboardPage } from "./pages/DashboardPage";
 import { RoadmapPage } from "./pages/RoadmapPage";
 import { CatalogPage } from "./pages/CatalogPage";
 import { TaskPage } from "./pages/TaskPage";
+import { TextbookPage } from "./pages/TextbookPage";
 
 const AppRoutes: React.FC = () => {
   const { datasetError } = useApp();
@@ -21,6 +22,7 @@ const AppRoutes: React.FC = () => {
   return (
     <Routes>
       <Route path="/" element={<DashboardPage />} />
+      <Route path="/textbook" element={<TextbookPage />} />
       <Route path="/roadmap" element={<RoadmapPage />} />
       <Route path="/catalog" element={<CatalogPage />} />
       <Route path="/task/:taskId" element={<TaskPage />} />

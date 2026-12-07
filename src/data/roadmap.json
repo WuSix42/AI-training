@@ -7,7 +7,7 @@
   },
   "total_modules": 8,
   "total_lessons": 25,
-  "total_tasks": 284,
+  "total_tasks": 298,
   "modules": [
     {
       "id": "m1-tabular-validation",
@@ -21,9 +21,10 @@
           "title": "Pandas EDA, очистка и генерация табличных, гео- и временных признаков",
           "summary": "Агрегации, чистка шумных полей, гео-расстояния/H3 и даты в задачах ВсОИИ, СПбГУ и контестах Т-Поколения.",
           "theory_path": "src/data/theory/m1-l1-pandas-eda.md",
-          "estimated_minutes": 735,
+          "estimated_minutes": 840,
           "spoiler_warning": null,
           "task_ids": [
+            "vsosh-mun-26-27-demo",
             "vsoii-2023-qual-e-flatography",
             "vsoii-2023-qual-f-animals-db",
             "tbank-contest-03-chaevye-masteru",
@@ -32,6 +33,7 @@
             "spbgu-2025-final-t4-sales-eda",
             "tbank-contest-07-khachapuri",
             "tbank-contest-12-couriers",
+            "vsosh-reg-2026-t2-a",
             "vsoii-2025-main-c-georating"
           ]
         },
@@ -41,7 +43,7 @@
           "title": "Кросс-валидация, утечки данных и сдвиг распределения",
           "summary": "Почему один random split обманывает на малых выборках, как работает KFold и как распознавать утечки по спектрам и графам.",
           "theory_path": "src/data/theory/m1-l2-cv-and-leaks.md",
-          "estimated_minutes": 470,
+          "estimated_minutes": 545,
           "spoiler_warning": null,
           "task_ids": [
             "spbgu-2024-qual-t1-van-der-waals",
@@ -49,7 +51,8 @@
             "tbank-ml-w09-hw-catboost-kfold",
             "tbank-contest-08-shifts-marketplace",
             "vsoii-2024-main-e-valuable-communication",
-            "nto-2026-bdmo-s2-eng4-graph-matching-leak"
+            "nto-2026-bdmo-s2-eng4-graph-matching-leak",
+            "vsosh-final-2026-t2-c"
           ]
         }
       ]
@@ -100,7 +103,7 @@
           "title": "Выпуклость, экстремумы и оптимизационные неравенства",
           "summary": "Неравенство Йенсена, альтернанс Чебышёва, L1-медианы, квадратичная и дискретно-непрерывная оптимизация.",
           "theory_path": "src/data/theory/m2-l2-convexity-inequalities.md",
-          "estimated_minutes": 385,
+          "estimated_minutes": 420,
           "spoiler_warning": null,
           "task_ids": [
             "tbank-math-w03-base-s5",
@@ -114,6 +117,7 @@
             "nto-2025-bdmo-s1w4-1011-m3-poly-coefficients-opt",
             "nto-2025-bdmo-final-89-m5-abs-sum-ineq",
             "nto-2026-bdmo-s1w3-89-m4-max-l2-simplex",
+            "vsosh-reg-2026-t1-c",
             "tbank-math-w03-pro-s6",
             "tbank-math-w03-pro-w2",
             "tbank-math-w03-pro-w3",
@@ -154,7 +158,7 @@
           "title": "Функции потерь (L1/L2/LogLoss) и метрики классификации (Macro-F1, пороги)",
           "summary": "Почему оптимизация MAE отличается от RMSE, числовой расчёт LogLoss через log-sigmoid и подбор порогов под Macro-F1 при дисбалансе.",
           "theory_path": "src/data/theory/m2-l4-losses-metrics.md",
-          "estimated_minutes": 570,
+          "estimated_minutes": 610,
           "spoiler_warning": null,
           "task_ids": [
             "tbank-math-w09-base-t3",
@@ -162,6 +166,7 @@
             "nto-2025-bdmo-s1-eng-binary-clf",
             "nto-2026-ai-s1-eng-astro-classification",
             "vsoii-2024-qual-f-entrepreneurial-instinct",
+            "vsosh-reg-2026-t1-d",
             "tbank-ml-w09-hw-catboost-importance-loss",
             "tbank-contest-05-rusy-protiv-yashcherov",
             "vsoii-2024-main-f-eyes-on-screen"
@@ -181,7 +186,7 @@
           "title": "Матрицы как операторы, ранг, базис, проекторы и тождество Вудбери",
           "summary": "Замена базиса, разложение на образ и ядро проектора ($P^2=P$), матрица ранга 2 и $I_m - AB$ vs $I_n - BA$.",
           "theory_path": "src/data/theory/m3-l1-operators-rank-basis.md",
-          "estimated_minutes": 305,
+          "estimated_minutes": 330,
           "spoiler_warning": null,
           "task_ids": [
             "tbank-math-w06-base-t1",
@@ -192,6 +197,7 @@
             "tbank-math-w10-base-t3",
             "tbank-math-w10-pro-t1",
             "nto-2024-ai-final-1011-m1-even-vector",
+            "vsosh-reg-2026-t1-b",
             "tbank-math-w06-base-t3",
             "tbank-math-w06-base-t4",
             "tbank-math-w06-base-t6",
@@ -210,7 +216,7 @@
           "title": "Ортогональные проекции, QR-разложение, спектр и SVD/МНК на NumPy",
           "summary": "Решение МНК и задач со связями через $QR$, жадный выбор признака, отношение Рэлея и денормализация линейной регрессии.",
           "theory_path": "src/data/theory/m3-l2-projections-qr-svd.md",
-          "estimated_minutes": 240,
+          "estimated_minutes": 285,
           "spoiler_warning": null,
           "task_ids": [
             "tbank-math-w10-base-c1",
@@ -223,7 +229,8 @@
             "tbank-math-w10-pro-c1",
             "tbank-math-w10-pro-c2",
             "tbank-math-w10-pro-c3",
-            "nto-2025-bdmo-s2-eng-norm-regression"
+            "nto-2025-bdmo-s2-eng-norm-regression",
+            "vsosh-reg-2026-t1-h"
           ]
         }
       ]
@@ -240,7 +247,7 @@
           "title": "Байес, условное ожидание (MMSE) и геометрическая вероятность",
           "summary": "Формула полной дисперсии, условное ожидание $\\mathbb{E}[Y\\mid X]$ как лучший $L_2$-прогноз (по материалам лекции 7), цепи Маркова и олимпиадные вероятности.",
           "theory_path": "src/data/theory/m4-l1-bayes-mmse.md",
-          "estimated_minutes": 485,
+          "estimated_minutes": 575,
           "spoiler_warning": null,
           "task_ids": [
             "tbank-math-w07-pro-t1",
@@ -265,6 +272,8 @@
             "nto-2024-ai-final-1011-m4-triangle-geom-prob",
             "nto-2024-bdmo-final-89-m4-circle-prob",
             "nto-2024-bdmo-final-1011-m4-github-bayes",
+            "vsosh-reg-2026-t1-e",
+            "vsosh-reg-2026-t1-f",
             "tbank-math-w07-pro-t6",
             "vsoii-2023-main-d-catherine",
             "nto-2024-ai-s1w2-1011-m4-order-statistics",
@@ -321,7 +330,7 @@
           "title": "Комбинаторика и графы в задачах по ИИ (НТО и ВсОИИ)",
           "summary": "Остовные деревья, формула Эйлера, матрицы смежности ($A^k$ и эйлеровы пути), биекции, инварианты на сетках и оценка надёжности сетей.",
           "theory_path": "src/data/theory/m4-l4-combinatorics-graphs.md",
-          "estimated_minutes": 655,
+          "estimated_minutes": 715,
           "spoiler_warning": null,
           "task_ids": [
             "nto-2025-bdmo-s1w1-1011-m1-even-ascending",
@@ -335,6 +344,7 @@
             "nto-2025-bdmo-s1w1-89-m2-interesting-nums",
             "nto-2025-bdmo-s1w3-89-m2-odd-five-digit",
             "nto-2025-bdmo-final-89-m3-five-digit-div4",
+            "vsosh-reg-2026-t1-a",
             "vsoii-2023-main-c-arrangements",
             "vsoii-2024-main-1-cupcakes",
             "vsoii-2025-qual-2-factorel-treasury",
@@ -359,7 +369,8 @@
             "nto-2026-bdmo-final-89-m4-football-draws",
             "nto-2026-ai-final-1011-m3-cylinder-spread",
             "nto-2026-ai-final-1011-m5-subset-masterpiece",
-            "nto-2026-bdmo-final-1011-m4-fault-tolerant-net"
+            "nto-2026-bdmo-final-1011-m4-fault-tolerant-net",
+            "vsosh-reg-2026-t1-g"
           ]
         }
       ]
@@ -376,7 +387,7 @@
           "title": "Решающие деревья, критерий Джини/дисперсии и градиентный бустинг CatBoost",
           "summary": "Скользящий пересчёт Джини и межгрупповой дисперсии, обработка `cat_features` в CatBoost и ансамблирование с Ridge.",
           "theory_path": "src/data/theory/m5-l1-trees-and-gbdt.md",
-          "estimated_minutes": 255,
+          "estimated_minutes": 345,
           "spoiler_warning": null,
           "task_ids": [
             "vsoii-2023-main-a-zhenya-entropy",
@@ -384,7 +395,8 @@
             "tbank-ml-w09-hw-catboost-delivery",
             "tbank-ml-w09-hw-catboost-ensemble",
             "tbank-contest-02-dostavka-za-chas",
-            "nto-2025-bdmo-s2-eng-wild-forest"
+            "nto-2025-bdmo-s2-eng-wild-forest",
+            "vsosh-reg-2026-t2-c"
           ]
         },
         {
@@ -414,14 +426,15 @@
           "title": "Олимпиадная кластеризация и восстановление структуры по схожести",
           "summary": "Попарная согласованность кластеризаций, детекция аномальных кластеров и спектрально-графовое восстановление классов.",
           "theory_path": "src/data/theory/m5-l3-olympiad-clustering.md",
-          "estimated_minutes": 225,
+          "estimated_minutes": 300,
           "spoiler_warning": null,
           "task_ids": [
             "vsoii-2023-main-b-lineyka",
             "vsoii-2025-qual-d-keyboard",
             "spbgu-2024-qual-t2-clustering",
             "spbgu-2024-final-t2-signal-classification",
-            "nto-2025-bdmo-s2-eng-elections-sim"
+            "nto-2025-bdmo-s2-eng-elections-sim",
+            "vsosh-reg-2026-t2-b"
           ]
         }
       ]
@@ -462,13 +475,14 @@
           "title": "Эмбеддинги слов и предложений (Word2Vec, GloVe, MiniLM) и семантический матчинг",
           "summary": "Дистрибутивные окна контекста, обучение Skip-gram с negative sampling, сравнение sparse TF-IDF и dense MiniLM, анализ матрицы ошибок.",
           "theory_path": "src/data/theory/m6-l2-embeddings-llm.md",
-          "estimated_minutes": 170,
+          "estimated_minutes": 260,
           "spoiler_warning": null,
           "task_ids": [
             "tbank-ml-w11-hw-context",
             "tbank-ml-w11-sem-word2vec-glove",
             "tbank-ml-w11-sem-encoder-errors",
-            "tbank-contest-20-neoai-nlp-match"
+            "tbank-contest-20-neoai-nlp-match",
+            "vsosh-reg-2026-t2-d"
           ]
         },
         {
@@ -550,7 +564,7 @@
           "title": "Практикум открытых контестов Kaggle и StackMoreLayers",
           "summary": "Самостоятельные табличные и обще-ML соревнования из подборки Т-Поколения для отработки бейзлайнов и генерации гипотез.",
           "theory_path": "src/data/theory/m7-l3-kaggle-sml-practice.md",
-          "estimated_minutes": 900,
+          "estimated_minutes": 990,
           "spoiler_warning": null,
           "task_ids": [
             "tbank-contest-09-reactor",
@@ -572,7 +586,7 @@
           "title": "Дополнительные тренировочные контесты (Kaggle и StackMoreLayers)",
           "summary": "Закрытые инвайты Kaggle и служебный контест StackMoreLayers с пометкой `needs_manual_title: true` — требуют ручного просмотра перед постановкой в план.",
           "theory_path": "src/data/theory/m7-l4-manual-contests.md",
-          "estimated_minutes": 360,
+          "estimated_minutes": 270,
           "spoiler_warning": null,
           "task_ids": [
             "tbank-contest-24-kaggle-ee7758ae",

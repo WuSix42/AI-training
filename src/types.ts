@@ -18,7 +18,7 @@ export type TaskDomain =
   | "time_series"
   | "general_ml";
 
-export type SourceOrg = "ВсОИИ" | "НТО" | "СПбГУ" | "Т-Поколение" | "Внешний контест";
+export type SourceOrg = "ВсОШ ИИ" | "ВсОИИ" | "НТО" | "СПбГУ" | "Т-Поколение" | "Внешний контест";
 
 export type TaskStatus = "unsolved" | "in_progress" | "solved" | "review";
 
@@ -143,10 +143,87 @@ export interface TaskProgressRecord {
   updatedAt: string;
 }
 
+export interface TextbookChecklistProgress {
+  checked: boolean;
+  updatedAt: string;
+}
+
+export interface TextbookResource {
+  title: string;
+  source: string;
+  url: string;
+  purpose: string;
+  minutes: number;
+}
+
+export interface TextbookChecklistItem {
+  id: string;
+  text: string;
+}
+
+export interface BetweenToursTactics {
+  date: string;
+  title: string;
+  lightReviewMinutes: number;
+  summary: string;
+  lightReviewPlan: string[];
+  submissionChecklist: string[];
+  tour2First45MinutesRule: string;
+}
+
+export interface TextbookWeek {
+  id: string;
+  weekNumber: number;
+  dateRange: string;
+  title: string;
+  subtitle: string;
+  goal: string;
+  examFocus: string;
+  theoryMinutes: number;
+  coreTasksMinutes: number;
+  coreMinutes: number;
+  bonusMinutes: number;
+  theoryPath: string;
+  coreTaskIds: string[];
+  bonusTaskIds: string[];
+  externalResources: TextbookResource[];
+  pitfallsChecklist: TextbookChecklistItem[];
+  betweenToursTactics?: BetweenToursTactics;
+}
+
+export interface TextbookData {
+  version: string;
+  title: string;
+  subtitle: string;
+  goal: string;
+  examDates: {
+    tour1: string;
+    betweenTours: string;
+    tour2: string;
+    durationMinutesPerTour: number;
+    summary: string;
+  };
+  weeklyBudget: {
+    label: string;
+    coreMinutesRange: [number, number];
+    bonusMinutesRange: [number, number];
+  };
+  rhythmAdvice: string;
+  officialRequirements2627: {
+    sourceDocument: string;
+    format: string;
+    platform: string;
+    languageAndLibraries: string;
+    submissionRules: string;
+  };
+  weeks: TextbookWeek[];
+}
+
 export interface ProgressData {
   schemaVersion: 1;
   lastSyncedAt: string | null;
   tasks: Record<string, TaskProgressRecord>;
+  textbookChecklist?: Record<string, TextbookChecklistProgress>;
 }
 
 export type SyncStatus = "local" | "syncing" | "synced" | "error";

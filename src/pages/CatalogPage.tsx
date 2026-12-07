@@ -15,7 +15,7 @@ import { InlineMathText } from "../components/InlineMathText";
 
 type SortMode = "roadmap" | "diff_asc" | "diff_desc" | "unsolved_first";
 
-const ALL_ORGS: SourceOrg[] = ["ВсОИИ", "НТО", "СПбГУ", "Т-Поколение", "Внешний контест"];
+const ALL_ORGS: SourceOrg[] = ["ВсОШ ИИ", "ВсОИИ", "НТО", "СПбГУ", "Т-Поколение", "Внешний контест"];
 
 export const CatalogPage: React.FC = () => {
   const { dataset, progress, getTaskProgress, getEffectiveTitle } = useApp();

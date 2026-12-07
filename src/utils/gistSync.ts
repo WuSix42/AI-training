@@ -1,15 +1,33 @@
-import type { ProgressData, TaskProgressRecord } from "../types";
+import type { ProgressData, TaskProgressRecord, TextbookChecklistProgress } from "../types";
 
 export const PROGRESS_STORAGE_KEY = "ai-olymp-progress-v1";
 export const GIST_TOKEN_KEY = "ai-olymp-gist-token";
 export const GIST_ID_KEY = "ai-olymp-gist-id";
 export const GIST_FILENAME = "ai-olymp-progress.json";
 
+function normalizeChecklist(
+  raw: unknown
+): Record<string, TextbookChecklistProgress> | undefined {
+  if (!raw || typeof raw !== "object") return undefined;
+  const result: Record<string, TextbookChecklistProgress> = {};
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (v && typeof v === "object") {
+      const rec = v as Partial<TextbookChecklistProgress>;
+      result[k] = {
+        checked: Boolean(rec.checked),
+        updatedAt: typeof rec.updatedAt === "string" ? rec.updatedAt : "",
+      };
+    }
+  }
+  return Object.keys(result).length > 0 ? result : undefined;
+}
+
 export function createEmptyProgress(): ProgressData {
   return {
     schemaVersion: 1,
     lastSyncedAt: null,
     tasks: {},
+    textbookChecklist: {},
   };
 }
 
@@ -22,6 +40,7 @@ export function loadLocalProgress(): ProgressData {
       schemaVersion: 1,
       lastSyncedAt: parsed.lastSyncedAt ?? null,
       tasks: parsed.tasks && typeof parsed.tasks === "object" ? parsed.tasks : {},
+      textbookChecklist: normalizeChecklist(parsed.textbookChecklist) ?? {},
     };
   } catch {
     return createEmptyProgress();
@@ -68,10 +87,33 @@ export function mergeProgress(local: ProgressData, remote: ProgressData): Progre
     }
   }
 
+  const mergedChecklist: Record<string, TextbookChecklistProgress> = {};
+  const localChecklist = local.textbookChecklist ?? {};
+  const remoteChecklist = remote.textbookChecklist ?? {};
+  const allCheckIds = new Set([
+    ...Object.keys(localChecklist),
+    ...Object.keys(remoteChecklist),
+  ]);
+
+  for (const cid of allCheckIds) {
+    const l = localChecklist[cid];
+    const r = remoteChecklist[cid];
+    if (l && !r) {
+      mergedChecklist[cid] = l;
+    } else if (!l && r) {
+      mergedChecklist[cid] = r;
+    } else if (l && r) {
+      const lt = Date.parse(l.updatedAt || "") || 0;
+      const rt = Date.parse(r.updatedAt || "") || 0;
+      mergedChecklist[cid] = rt > lt ? r : l;
+    }
+  }
+
   return {
     schemaVersion: 1,
     lastSyncedAt: new Date().toISOString(),
     tasks: mergedTasks,
+    textbookChecklist: mergedChecklist,
   };
 }
 
@@ -144,6 +186,7 @@ export async function fetchProgressGist(token: string, gistId: string): Promise<
     schemaVersion: 1,
     lastSyncedAt: parsed.lastSyncedAt ?? null,
     tasks: parsed.tasks && typeof parsed.tasks === "object" ? parsed.tasks : {},
+    textbookChecklist: normalizeChecklist(parsed.textbookChecklist) ?? {},
   };
 }
 

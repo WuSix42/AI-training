@@ -1,8 +1,15 @@
-import type { RoadmapData, RoadmapLesson, RoadmapModule, TaskItem } from "../types";
+import type {
+  RoadmapData,
+  RoadmapLesson,
+  RoadmapModule,
+  TaskItem,
+  TextbookData,
+} from "../types";
 
 export interface DatasetBundle {
   tasks: TaskItem[];
   roadmap: RoadmapData;
+  textbook: TextbookData;
   taskById: Record<string, TaskItem>;
   moduleByTaskId: Record<string, RoadmapModule>;
   lessonByTaskId: Record<string, RoadmapLesson>;
@@ -17,14 +24,21 @@ const theoryLoaders = import.meta.glob("../data/theory/*.md", {
   import: "default",
 }) as Record<string, () => Promise<string>>;
 
+const textbookLoaders = import.meta.glob("../data/textbook/*.md", {
+  query: "?raw",
+  import: "default",
+}) as Record<string, () => Promise<string>>;
+
 const theoryCache: Record<string, string> = {};
+const textbookCache: Record<string, string> = {};
 
 export function loadDataset(): Promise<DatasetBundle> {
   if (!cachedPromise) {
     cachedPromise = Promise.all([
       import("../data/tasks.json").then((m) => m.default as TaskItem[]),
       import("../data/roadmap.json").then((m) => m.default as RoadmapData),
-    ]).then(([tasks, roadmap]) => {
+      import("../data/textbook.json").then((m) => m.default as TextbookData),
+    ]).then(([tasks, roadmap, textbook]) => {
       const taskById: Record<string, TaskItem> = {};
       const searchableTextById: Record<string, string> = {};
       for (const t of tasks) {
@@ -58,9 +72,12 @@ export function loadDataset(): Promise<DatasetBundle> {
         }
       }
 
+      const weeksSorted = [...textbook.weeks].sort((a, b) => a.weekNumber - b.weekNumber);
+
       return {
         tasks,
         roadmap: { ...roadmap, modules: modulesSorted },
+        textbook: { ...textbook, weeks: weeksSorted },
         taskById,
         moduleByTaskId,
         lessonByTaskId,
@@ -83,5 +100,19 @@ export async function loadLessonTheory(lessonId: string): Promise<string> {
   }
   const content = await loader();
   theoryCache[lessonId] = content;
+  return content;
+}
+
+export async function loadTextbookChapter(weekId: string): Promise<string> {
+  if (textbookCache[weekId]) {
+    return textbookCache[weekId];
+  }
+  const key = `../data/textbook/${weekId}.md`;
+  const loader = textbookLoaders[key];
+  if (!loader) {
+    return "Глава учебника для этой недели не найдена.";
+  }
+  const content = await loader();
+  textbookCache[weekId] = content;
   return content;
 }

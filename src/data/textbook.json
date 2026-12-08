@@ -33,21 +33,23 @@
       "goal": "Откалибровать текущий уровень на разминке МЭ 2026/27 и первых двух задачах Тура 1 РЭ 2025/26, научиться мгновенно проверять вероятностные и алгебраические гипотезы симуляцией Монте-Карло и уверенно чистить базовые таблицы в Pandas.",
       "examFocus": "Тур 1 задачи A и B (рекуррентные последовательности, линейные сети без активаций) + старт разведочного анализа (EDA) для Тура 2",
       "theoryMinutes": 45,
-      "coreTasksMinutes": 195,
-      "coreMinutes": 240,
-      "bonusMinutes": 60,
+      "coreTasksMinutes": 210,
+      "coreMinutes": 255,
+      "bonusMinutes": 55,
       "theoryPath": "src/data/textbook/week-1.md",
       "coreTaskIds": [
         "vsosh-mun-26-27-demo",
         "tbank-math-w10-base-c1",
-        "vsoii-2023-qual-f-animals-db",
+        "tbank-ml-w11-hw-requests",
+        "spbgu-2025-final-t1-sales-forecast",
         "spbgu-2025-final-t3-monte-carlo-coin",
         "spbgu-2025-final-t4-sales-eda",
         "vsosh-reg-2026-t1-a",
         "vsosh-reg-2026-t1-b"
       ],
       "bonusTaskIds": [
-        "vsoii-2024-qual-e-support-tickets"
+        "tbank-ml-w08-sem-kmeans",
+        "tbank-ml-w08-sem-kmeans-pp"
       ],
       "externalResources": [
         {
@@ -100,23 +102,24 @@
       "goal": "Научиться решать сложные вероятностные задачи 1-го тура двумя независимыми способами: аналитически (формула Байеса, условное ожидание, СЛАУ Маркова, геометрическая вероятность) и численно (NumPy `linalg.solve` + Монте-Карло).",
       "examFocus": "Тур 1 задачи E (прямая крутится и геометрическая вероятность) и F (цепь Маркова до подстроки ML)",
       "theoryMinutes": 40,
-      "coreTasksMinutes": 215,
-      "coreMinutes": 255,
-      "bonusMinutes": 70,
+      "coreTasksMinutes": 230,
+      "coreMinutes": 270,
+      "bonusMinutes": 85,
       "theoryPath": "src/data/textbook/week-2.md",
       "coreTaskIds": [
         "tbank-math-w07-pro-t1",
         "tbank-math-w07-pro-t2",
-        "vsoii-2024-main-2-harry-and-ron",
-        "vsoii-2024-qual-2-tasmanian-devil",
         "nto-2024-bdmo-final-1011-m4-github-bayes",
         "tbank-math-w09-base-t1",
         "tbank-math-w09-base-t3",
+        "tbank-math-w05-pro-t2",
+        "tbank-math-w09-base-c3",
         "vsoii-2024-qual-d-chi-chi-chi",
         "vsosh-reg-2026-t1-e",
         "vsosh-reg-2026-t1-f"
       ],
       "bonusTaskIds": [
+        "vsoii-2024-qual-2-tasmanian-devil",
         "vsoii-2023-qual-a-asymmetric-embankment",
         "vsoii-2023-main-d-catherine",
         "tbank-math-w09-base-c1"
@@ -165,25 +168,24 @@
       "goal": "Уверенно решать экстремальные и геометрические задачи Тура 1: связывать среднее и медиану с $L_2$/$L_1$-минимизацией, находить оптимальную прямую под MAE на координатной сетке и пересчитывать разделяющую гиперплоскость линейного SVM после масштабирования признаков.",
       "examFocus": "Тур 1 задачи C (экстремальные оценки среднего и медианы), D (оптимальная прямая по MAE) и H (SVM и одинокий круг)",
       "theoryMinutes": 40,
-      "coreTasksMinutes": 225,
-      "coreMinutes": 265,
-      "bonusMinutes": 85,
+      "coreTasksMinutes": 235,
+      "coreMinutes": 275,
+      "bonusMinutes": 70,
       "theoryPath": "src/data/textbook/week-3.md",
       "coreTaskIds": [
-        "tbank-math-w03-base-s5",
         "tbank-math-w09-pro-c4",
-        "tbank-math-w06-base-t5",
         "tbank-math-w10-base-c2",
+        "tbank-math-w11-base-c1",
+        "tbank-math-w11-base-c2",
         "nto-2025-bdmo-s2-eng-norm-regression",
         "vsosh-reg-2026-t1-c",
         "vsosh-reg-2026-t1-d",
         "vsosh-reg-2026-t1-h"
       ],
       "bonusTaskIds": [
-        "tbank-math-w06-base-t1",
+        "tbank-math-w06-base-t5",
         "tbank-math-w07-pro-t3",
-        "tbank-math-w11-base-c1",
-        "nto-2025-bdmo-final-89-m5-abs-sum-ineq",
+        "tbank-math-w11-base-c3",
         "spbgu-2024-qual-t1-van-der-waals"
       ],
       "externalResources": [
@@ -225,28 +227,26 @@
       "id": "week-4",
       "weekNumber": 4,
       "dateRange": "28 декабря – 3 января",
-      "title": "Алгоритмы на графах, ДП, комбинаторика и анализ сетей",
-      "subtitle": "Итеративный BFS/DFS без переполнения стека, компоненты связности, динамика на интервалах и рекомендательные графы",
-      "goal": "Научиться писать быстрые беcстековые обходы графов на Python при жёстком лимите памяти, объединять динамическое программирование с линейностью математического ожидания (задача G Тура 1) и доводить графовый пайплайн Тура 2 (задача A) до высокого score.",
-      "examFocus": "Тур 1 задача G (покрытие отрезками с вероятностной динамикой) и Тур 2 задача A («Острова рекомендаций»)",
+      "title": "Графы, ДП, рекомендательные сети и базовый CV / PyTorch",
+      "subtitle": "Итеративный BFS/DFS, динамика на интервалах, графы совместных просмотров, архитектура Conv2d и детекция (IoU/Focal)",
+      "goal": "Научиться писать быстрые бесстековые обходы графов при лимите памяти, решать ДП с линейностью матожидания (G) и графовые рекомендации (T2-A), а также уверенно работать с базовым компьютерным зрением и PyTorch/torchvision (свёртки, якоря, Focal/GIoU Loss и инференс без утечек).",
+      "examFocus": "Тур 1 задача G (отрезки и ДП), Тур 2 задача A («Острова рекомендаций») и обязательная база Computer Vision / PyTorch на регионе",
       "theoryMinutes": 45,
-      "coreTasksMinutes": 200,
-      "coreMinutes": 245,
-      "bonusMinutes": 70,
+      "coreTasksMinutes": 205,
+      "coreMinutes": 250,
+      "bonusMinutes": 85,
       "theoryPath": "src/data/textbook/week-4.md",
       "coreTaskIds": [
-        "nto-2024-bdmo-final-1011-m1-friends-graph",
         "nto-2024-bdmo-final-89-m2-euler-graph",
-        "nto-2026-ai-final-89-m1-robots-virus",
-        "nto-2025-bdmo-final-89-m1-grid-path",
-        "vsoii-2023-main-c-arrangements",
-        "vsoii-2024-main-1-cupcakes",
         "vsosh-reg-2026-t1-g",
-        "vsosh-reg-2026-t2-a"
+        "vsosh-reg-2026-t2-a",
+        "nto-2026-bdmo-s2-eng1-snowflake-cv",
+        "tbank-ml-cv-shelf-eda-anchors",
+        "tbank-ml-cv-shelf-losses"
       ],
       "bonusTaskIds": [
+        "tbank-ml-cv-shelf-infer-shift",
         "nto-2024-ai-s1w1-1011-m3-net-spanning-tree",
-        "vsoii-2025-qual-2-factorel-treasury",
         "nto-2026-bdmo-final-1011-m4-fault-tolerant-net"
       ],
       "externalResources": [
@@ -281,6 +281,10 @@
         {
           "id": "w4-graph-recs",
           "text": "В задачах рекомендаций на графе совместных просмотров комбинирую обход компонент (или PageRank / длину пути) с фильтрацией по бизнес-ограничениям (`in_stock`, цена, бренд)."
+        },
+        {
+          "id": "w4-cv-pytorch",
+          "text": "Умею считать выходной размер `Conv2d`/пулинга $\\lfloor (H + 2p - k)/s \\rfloor + 1$, выключать `Dropout`/`BatchNorm` на валидации (`model.eval()` + `torch.no_grad()`) и считать `IoU` / `Focal Loss`."
         }
       ]
     },
@@ -352,20 +356,21 @@
       "goal": "Освоить два ключевых неклассических сюжета Тура 2: кластеризацию без известного числа кластеров (под оценку ARI на `data_B.csv`) и классификацию больших массивов эмбеддингов с частично размеченной/шумной выборкой (задача D «Марсианский Архивариус»).",
       "examFocus": "Тур 2 задачи B (кластеризация с неизвестным $k$ под ARI) и D («Марсианский Архивариус», 50k эмбеддингов и неполные метки)",
       "theoryMinutes": 35,
-      "coreTasksMinutes": 235,
-      "coreMinutes": 270,
-      "bonusMinutes": 75,
+      "coreTasksMinutes": 245,
+      "coreMinutes": 280,
+      "bonusMinutes": 95,
       "theoryPath": "src/data/textbook/week-6.md",
       "coreTaskIds": [
-        "tbank-ml-w08-hw-tea",
         "tbank-ml-w08-hw-cheese",
         "tbank-ml-w08-sem-select-k",
         "tbank-ml-w11-sem-tfidf",
+        "tbank-ml-w11-sem-encoder-errors",
         "vsosh-reg-2026-t2-b",
         "vsosh-reg-2026-t2-d"
       ],
       "bonusTaskIds": [
-        "tbank-ml-w11-sem-encoder-errors",
+        "tbank-ml-w08-hw-tea",
+        "tbank-ml-w08-sem-dbscan",
         "spbgu-2024-qual-t2-clustering",
         "tbank-ml-w11-hw-search"
       ],
@@ -415,7 +420,7 @@
       "theoryMinutes": 45,
       "coreTasksMinutes": 215,
       "coreMinutes": 260,
-      "bonusMinutes": 70,
+      "bonusMinutes": 85,
       "theoryPath": "src/data/textbook/week-7.md",
       "coreTaskIds": [
         "spbgu-2026-final-t2-space-signals",
@@ -426,7 +431,7 @@
       ],
       "bonusTaskIds": [
         "nto-2025-bdmo-s2-eng-wild-forest",
-        "vsoii-2023-main-d-catherine"
+        "spbgu-2024-final-t2-signal-classification"
       ],
       "externalResources": [
         {

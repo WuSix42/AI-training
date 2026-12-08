@@ -36,6 +36,14 @@ $$\hat{y}_{\text{test}} = \frac{1}{K} \sum_{k=1}^{K} f_k(X_{\text{test}}).$$
 
 По регламенту РЭ ВсОШ 2026/27 во время 2-го тура система тестирует ваш `.csv` только на **public**-части тестовой выборки (обычно $20\text{–}50\%$ строк), а после окончания тура пересчитывает рейтинг на скрытой **private**-части. Если подгонять пороги и ансамбли вслепую под public-счёт с точностью до $0.001$, при смене выборки легко потерять десятки позиций (**shake-up**). Правило победителя простое: **доверяйте своей 5-fold OOF-валидации сильнее, чем единичному скачку на public.**
 
+### 2.4. Временные ряды и `TimeSeriesSplit`
+
+На временных рядах (например, прогноз продаж по дням/неделям) случайный `KFold(shuffle=True)` создаёт жёсткую **утечку из будущего**: модель учится на точках $t + 1$ и «предсказывает» $t$, из-за чего CV завышен, а реальный тест проваливается.
+- Для честной валидации сортируйте данные строго по времени и применяйте `sklearn.model_selection.TimeSeriesSplit` (или отложенное окно по дате `train < T_val <= val`).
+- При генерации лагов и скользящих статистик внутри группы (товар/магазин) обязательно делайте предварительный сдвиг `.shift(1)`:
+  $$x_{\text{lag}_k}(t) = y(t - k), \qquad \bar{y}_w(t) = \frac{1}{w}\sum_{j=1}^{w} y(t - j).$$
+  Если забыть `shift(1)`, в скользящее среднее `rolling(7).mean()` попадёт сам таргет $y(t)$!
+
 ---
 
 ## 3. Тонкости и олимпиадные ловушки
@@ -115,6 +123,17 @@ def run_catboost_kfold(X, y, X_test, cat_cols, n_splits=5, use_log=False, seed=4
     cv_rmse = root_mean_squared_error(y, oof)
     print(f"OOF RMSE = {cv_rmse:.4f}")
     return oof, preds, cv_rmse
+```
+
+### Генерация временных лагов без утечки (`shift(1)`)
+```python
+def add_time_features(df, group_col: str, time_col: str, target_col: str):
+    df = df.sort_values([group_col, time_col]).copy()
+    g = df.groupby(group_col)[target_col]
+    df["lag_1"] = g.shift(1)
+    df["lag_7"] = g.shift(7)
+    df["roll_mean_7"] = g.transform(lambda s: s.shift(1).rolling(7, min_periods=1).mean())
+    return df
 ```
 
 ---
